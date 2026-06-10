@@ -2,101 +2,137 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Sphere, MeshDistortMaterial } from "@react-three/drei";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { useRef } from "react";
 import * as THREE from "three";
+import Logo from "@/components/Logo";
+import Skills from "@/components/Skills";
+import Experience from "@/components/Experience";
+import Projects from "@/components/Projects";
+import Credentials from "@/components/Credentials";
 
-// 3D Animated Sphere Component representing backend nodes/architecture
 function AnimatedSphere() {
   const meshRef = useRef<THREE.Mesh>(null);
-
   useFrame((state) => {
     if (meshRef.current) {
-      meshRef.current.rotation.x = state.clock.getElapsedTime() * 0.2;
-      meshRef.current.rotation.y = state.clock.getElapsedTime() * 0.3;
+      meshRef.current.rotation.x = state.clock.getElapsedTime() * 0.12;
+      meshRef.current.rotation.y = state.clock.getElapsedTime() * 0.22;
     }
   });
 
   return (
-    <Sphere ref={meshRef} args={[1, 100, 200]} scale={2.2}>
+    <Sphere ref={meshRef} args={[1, 100, 200]} scale={2.3}>
       <MeshDistortMaterial
-        color="#3b82f6" // Professional tech blue
+        color="#1d4ed8"
         attach="material"
-        distort={0.4}
-        speed={1.5}
-        roughness={0.2}
+        distort={0.35}
+        speed={1.4}
+        roughness={0.4}
         wireframe={true}
       />
     </Sphere>
   );
 }
 
-export default function MaintenancePage() {
+const fadeInUpVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, delay: delay, ease: "easeOut" }
+  })
+};
+
+export default function PortfolioLanding() {
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0a0a0a]">
-      {/* 3D Background */}
-      <div className="absolute inset-0 z-0 opacity-60">
+    <div className="relative min-h-screen bg-[#050505] text-white select-none selection:bg-blue-500/20 selection:text-blue-300">
+      
+      {/* Fixed Navigation Header */}
+      <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-lg bg-[#050505]/60 border-b border-white/5 px-6 py-4 flex justify-between items-center">
+        <Logo />
+        <nav className="hidden md:flex space-x-8 text-xs font-mono uppercase tracking-widest text-gray-400">
+          <a href="#experience" className="hover:text-blue-400 transition-colors">Experience</a>
+          <a href="#skills" className="hover:text-blue-400 transition-colors">Skills</a>
+          <a href="#projects" className="hover:text-blue-400 transition-colors">Projects</a>
+          <a href="#credentials" className="hover:text-blue-400 transition-colors">Credentials</a>
+        </nav>
+        <a 
+          href="#contact" 
+          className="text-xs font-mono border border-blue-500/20 px-3 py-1.5 rounded bg-blue-500/5 text-blue-400 hover:bg-blue-500/10 transition-all"
+        >
+          Active // 2026
+        </a>
+      </header>
+
+      {/* Global Canvas Overlay Background */}
+      <div className="fixed inset-0 z-0 opacity-25 pointer-events-none">
         <Canvas camera={{ position: [0, 0, 5] }}>
-          <ambientLight intensity={0.5} />
-          <directionalLight position={[2, 2, 2]} intensity={1} />
+          <ambientLight intensity={0.3} />
+          <directionalLight position={[1, 4, 2]} intensity={0.7} />
           <AnimatedSphere />
-          <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.5} />
+          <OrbitControls enableZoom={false} />
         </Canvas>
       </div>
 
-      {/* Content Overlay */}
-      <div className="z-10 flex flex-col items-center text-center px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+      {/* Section 1: Hero Container */}
+      <section className="relative z-10 flex min-h-screen flex-col items-center justify-center text-center px-6 pt-16">
+        <motion.div 
+          custom={0.2} initial="hidden" animate="visible" variants={fadeInUpVariants}
+          className="px-3 py-1 mb-5 rounded bg-white/5 border border-white/10 text-[10px] font-mono tracking-widest text-gray-400 uppercase"
         >
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-4">
-            George Paul Tony C
-          </h1>
-          <h2 className="text-xl md:text-2xl text-blue-400 font-medium mb-6">
-            Full Stack Software Engineer | Backend Specialist
-          </h2>
-          <p className="max-w-2xl text-gray-400 text-sm md:text-base leading-relaxed mb-10">
-            Building scalable web applications with Java, Spring Boot, React, and AI. <br />
-            Currently an Associate Product Engineer Intern at <span className="text-green-700 font-bold">DeltaX</span> <br />
-            <span className="inline-block mt-4 text-white font-semibold tracking-wide border-b border-blue-500 pb-1">
-              Portfolio undergoing architectural rewrite.
-            </span>
-          </p>
+          Associate Product Engineer Intern @ DeltaX
         </motion.div>
 
-        {/* Contact Links */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="flex flex-wrap justify-center gap-4 mt-4"
+        <motion.h1 
+          custom={0.4} initial="hidden" animate="visible" variants={fadeInUpVariants}
+          className="text-4xl md:text-7xl font-black tracking-tight text-white mb-3"
+        >
+          George Paul Tony C
+        </motion.h1>
+
+        <motion.h2 
+          custom={0.6} initial="hidden" animate="visible" variants={fadeInUpVariants}
+          className="text-lg md:text-2xl text-gray-300 font-medium max-w-2xl mb-6 px-4 leading-snug"
+        >
+          Full Stack Software Engineer & <span className="text-blue-500">Backend Specialist</span>
+        </motion.h2>
+
+        <motion.p 
+          custom={0.8} initial="hidden" animate="visible" variants={fadeInUpVariants}
+          className="max-w-xl text-gray-500 text-xs md:text-sm font-light leading-relaxed mb-10 px-2"
+        >
+          Designing core backend software configurations, executing fine-grained query loop optimizations, and implementing custom multi-agent intelligent processing routines.
+        </motion.p>
+
+        <motion.div 
+          custom={1.0} initial="hidden" animate="visible" variants={fadeInUpVariants}
+          className="flex space-x-4"
         >
           <a
+            href="#experience"
+            className="px-5 py-2.5 bg-blue-600 text-white text-xs font-mono uppercase tracking-wider rounded hover:bg-blue-700 transition-all shadow-md shadow-blue-500/10"
+          >
+            Review Profile
+          </a>
+          <a
             href="mailto:cgeorgept18112004@gmail.com"
-            className="px-6 py-3 border border-gray-600 rounded-full hover:bg-white hover:text-black transition-colors duration-300 font-medium text-sm"
+            className="px-5 py-2.5 bg-white/5 border border-white/10 text-gray-300 text-xs font-mono uppercase tracking-wider rounded hover:bg-white/10 hover:text-white transition-all"
           >
-            Email Me
-          </a>
-          <a
-            href="https://www.linkedin.com/in/george-paul-tony-c-794546311?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors duration-300 font-medium text-sm shadow-lg shadow-blue-500/30"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="https://github.com/George-Paul-Tony-C" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 border border-gray-600 rounded-full hover:bg-white hover:text-black transition-colors duration-300 font-medium text-sm"
-          >
-            GitHub
+            Signal Intention
           </a>
         </motion.div>
-      </div>
-    </main>
+      </section>
+
+      {/* Main Structural Components Stacking Sequentially */}
+      <Experience />
+      <Skills />
+      <Projects />
+      <Credentials />
+
+      {/* Footer Branding Component */}
+      <footer className="relative z-10 py-12 border-t border-white/5 text-center text-[10px] font-mono text-gray-600 tracking-wider">
+        &copy; 2026 GEORGE PAUL TONY C. ALL LOGICAL RIGHTS RESERVED.
+      </footer>
+    </div>
   );
 }
